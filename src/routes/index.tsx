@@ -162,9 +162,9 @@ function Home() {
           <h1 className="text-4xl font-black leading-[1.12] tracking-tight sm:text-5xl lg:text-[3.5rem]">Aprenda Mecânica Automóvel do Zero com <span className="text-amber-600">Mais de 80 Videoaulas Práticas</span></h1>
           <div className="mx-auto my-7 max-w-3xl"><VehicleArt/></div>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-slate-600">Descubra como funcionam os motores, travões, suspensão, injeção eletrónica e diagnóstico automóvel. Aprenda ao seu ritmo, mesmo sem experiência.</p>
-          <div className="mt-7 inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-4 py-3 text-xs font-black tracking-wider"><Play size={18} className="text-amber-600"/> CURSO 100% ONLINE EM VIDEOAULAS</div>
+          
           <div className="mt-8"><Cta>QUERO COMEÇAR AGORA</Cta></div>
-          <p className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-slate-600"><span>Acesso imediato</span><span>•</span><span>Pagamento seguro</span><span>•</span><span>Garantia de 15 dias</span></p>
+          
 
         </div>
       </div>
