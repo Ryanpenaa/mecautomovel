@@ -118,6 +118,8 @@ function StudentReviews() {
     } catch { setSaved(false); }
   }
 
+  if (!student) return null;
+
   return <section aria-labelledby="reviews-title" className="bg-white px-5 py-16 sm:py-20">
     <div className="mx-auto max-w-6xl">
       <div className="mb-8 text-center">
@@ -286,12 +288,12 @@ function Home() {
           <button type="button" onClick={() => setShowUpgrade(false)} aria-label="Fechar oferta" className="absolute right-4 top-4 rounded-full p-2 text-slate-500 transition hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"><X size={22}/></button>
           <p className="mb-3 inline-flex rounded-full bg-amber-100 px-4 py-2 text-xs font-extrabold tracking-wide text-amber-800">UMA OFERTA PARA SI</p>
           <h2 id="upgrade-title" className="text-2xl font-black leading-tight sm:text-3xl">Leve a Formação Profissional por apenas {offer.professionalUpgrade.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</h2>
-          <p id="upgrade-desc" className="mt-4 text-sm leading-relaxed text-slate-600">Por mais {offer.professionalUpgrade.price - offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})} em relação ao Plano Básico, tenha acesso ao Plano Profissional, com certificado digital de conclusão, materiais de apoio e 10 bónus.</p>
+          <p id="upgrade-desc" className="mt-4 text-sm leading-relaxed text-slate-600">Por mais {(offer.professionalUpgrade.price - offer.basic.price).toLocaleString("pt-PT",{style:"currency",currency:"EUR"})} em relação ao Plano Básico, tenha acesso ao Plano Profissional, com certificado digital de conclusão, materiais de apoio e 10 bónus.</p>
           <div className="mt-5 flex items-baseline justify-center gap-3">
             <span className="text-lg text-slate-400 line-through">{offer.professional.price.toLocaleString("pt-PT", { style: "currency", currency: "EUR" })}</span>
             <strong className="text-4xl font-black text-emerald-700">{offer.professionalUpgrade.price.toLocaleString("pt-PT", { style: "currency", currency: "EUR" })}</strong>
           </div>
-          <p className="mt-2 text-sm font-bold text-emerald-700">Poupe {offer.professional.price - offer.professionalUpgrade.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})} no Plano Profissional</p>
+          <p className="mt-2 text-sm font-bold text-emerald-700">Poupe {(offer.professional.price - offer.professionalUpgrade.price).toLocaleString("pt-PT",{style:"currency",currency:"EUR"})} no Plano Profissional</p>
           <a href={offer.professionalUpgrade.checkoutUrl} className="mt-7 flex min-h-12 w-full items-center justify-center rounded-xl bg-amber-400 px-4 py-4 text-center font-black text-slate-950 transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">SIM, QUERO O PROFISSIONAL POR {offer.professionalUpgrade.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
           <a href={offer.basic.checkoutUrl} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Não, continuar com o Básico por {offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
         </section>

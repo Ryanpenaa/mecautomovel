@@ -85,7 +85,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Formação online em mecânica automóvel, com mais de 80 videoaulas práticas." },
       { name: "author", content: "Formação em Mecânica Automóvel" },
       { property: "og:title", content: "Formação em Mecânica Automóvel" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { property: "og:description", content: "Formação online em mecânica automóvel, com mais de 80 videoaulas práticas." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "" },
