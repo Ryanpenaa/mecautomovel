@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Star, X, ArrowRight, Check, ChevronDown, CircleCheck, Cog, Gauge, GraduationCap, Laptop, Monitor, Play, Settings, ShieldCheck, Smartphone, Tablet, Wrench, Zap, CarFront, Disc3, Fuel, ScanLine, ClipboardCheck, CircuitBoard, BatteryCharging, CircleGauge, Workflow, Waypoints } from "lucide-react";
+import { Star, X, ArrowLeft, ArrowRight, Check, ChevronDown, CircleCheck, Cog, Gauge, GraduationCap, Laptop, Monitor, Play, Settings, ShieldCheck, Smartphone, Tablet, Wrench, Zap, CarFront, Disc3, Fuel, ScanLine, ClipboardCheck, CircuitBoard, BatteryCharging, CircleGauge, Workflow, Waypoints } from "lucide-react";
 import { offer } from "../lib/offer-pt";
 
 export const Route = createFileRoute("/")({
@@ -101,6 +101,14 @@ function StudentReviews() {
   const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [saved, setSaved] = useState(false);
+  const [activeReview, setActiveReview] = useState(0);
+  const [showReviewForm, setShowReviewForm] = useState(false);
+  const student = studentReviews[activeReview];
+
+  function changeReview(next: number) {
+    setActiveReview((next + studentReviews.length) % studentReviews.length);
+  }
+
   function saveDraft(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !rating || !comment.trim()) return;
@@ -109,30 +117,50 @@ function StudentReviews() {
       setSaved(true);
     } catch { setSaved(false); }
   }
-  return <section aria-labelledby="reviews-title" className="bg-white px-5 py-20">
+
+  return <section aria-labelledby="reviews-title" className="bg-white px-5 py-16 sm:py-20">
     <div className="mx-auto max-w-6xl">
-      <div className="mb-10 text-center">
+      <div className="mb-8 text-center">
         <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[10px] font-black tracking-[0.16em] text-blue-700">PROVA SOCIAL</span>
         <h2 id="reviews-title" className="mt-5 text-2xl font-black uppercase text-slate-950 sm:text-3xl">O Que Nossos Alunos Estão Dizendo</h2>
         <p className="mt-3 text-sm text-slate-500">Avaliações de alunos da formação.</p>
       </div>
-      <div className="grid gap-4 md:grid-cols-3">
-        {studentReviews.map((student) => <article key={student.name} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-          <div className="flex items-center gap-3"><img src={student.image} width={44} height={44} alt={`Foto de ${student.name}`} loading="lazy" decoding="async" className="h-11 w-11 rounded-full bg-slate-200 object-cover"/><div><h3 className="text-sm font-extrabold">{student.name}</h3><p className="text-xs text-slate-500">Avaliação de aluno</p></div></div>
-          <div className="mt-3 flex gap-0.5 text-amber-500" aria-label="5 de 5 estrelas" role="img">{[1,2,3,4,5].map(n=><Star key={n} size={17} fill="currentColor" strokeWidth={1.5}/>)}</div>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700">{student.review}</p>
-        </article>)}
+
+      <div aria-roledescription="carrossel" aria-label="Avaliações dos alunos" className="mx-auto max-w-2xl">
+        <div className="relative rounded-2xl border border-slate-200 bg-slate-50 p-5 shadow-sm sm:p-8">
+          <div aria-live="polite" aria-atomic="true" className="min-h-44">
+            <div className="flex items-center gap-3">
+              <img src={student.image} width={52} height={52} alt={`Foto de ${student.name}`} loading="lazy" decoding="async" className="h-13 w-13 rounded-full bg-slate-200 object-cover"/>
+              <div><h3 className="text-base font-extrabold text-slate-950">{student.name}</h3><p className="text-xs text-slate-500">Avaliação de aluno</p></div>
+            </div>
+            <div className="mt-4 flex gap-0.5 text-amber-500" role="img" aria-label="5 de 5 estrelas">{[1,2,3,4,5].map(n=><Star key={n} size={18} fill="currentColor" strokeWidth={1.5}/>)}</div>
+            <p className="mt-4 text-sm leading-relaxed text-slate-700 sm:text-base">{student.review}</p>
+          </div>
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <button type="button" aria-label="Comentário anterior" onClick={() => changeReview(activeReview - 1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><ArrowLeft size={20}/></button>
+          <div className="flex items-center gap-2" aria-label={`Avaliação ${activeReview + 1} de ${studentReviews.length}`}>
+            {studentReviews.map((review,i)=><button key={review.name} type="button" aria-label={`Mostrar avaliação ${i+1}`} aria-current={activeReview===i?"true":undefined} onClick={()=>setActiveReview(i)} className={`h-2.5 rounded-full transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${activeReview===i?"w-7 bg-amber-500":"w-2.5 bg-slate-300 hover:bg-slate-400"}`}/>)}
+          </div>
+          <button type="button" aria-label="Comentário seguinte" onClick={() => changeReview(activeReview + 1)} className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-amber-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"><ArrowRight size={20}/></button>
+        </div>
       </div>
-      <form onSubmit={saveDraft} className="mx-auto mt-8 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
+
+      <div className="mt-8 text-center">
+        <button type="button" aria-expanded={showReviewForm} aria-controls="new-review-form" onClick={()=>setShowReviewForm(value=>!value)} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-extrabold text-white shadow-sm transition hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+          {showReviewForm ? "Fechar avaliação" : "Deixar uma avaliação"} <ChevronDown size={19} className={`transition-transform ${showReviewForm?"rotate-180":""}`}/>
+        </button>
+      </div>
+
+      {showReviewForm && <form id="new-review-form" onSubmit={saveDraft} className="mx-auto mt-6 max-w-xl space-y-5 rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm sm:p-8">
         <h3 className="text-lg font-black">Deixe a sua avaliação</h3>
         <p className="text-sm text-slate-500">Partilhe a sua opinião sobre o curso.</p>
         <div><label htmlFor="student-review-name" className="mb-2 block text-sm font-bold">O seu nome</label><input id="student-review-name" required maxLength={100} placeholder="Como gostaria de aparecer" value={name} onChange={e=>{setName(e.target.value);setSaved(false)}} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-blue-500"/></div>
         <fieldset><legend className="mb-2 text-sm font-bold">Quantas estrelas dá ao curso?</legend><div className="flex items-center gap-1">{[1,2,3,4,5].map(n=><button type="button" key={n} aria-label={`${n} estrelas`} aria-pressed={rating===n} onClick={()=>{setRating(n);setSaved(false)}} className="rounded p-1 focus-visible:outline-blue-500"><Star size={29} className={n<=rating?"text-amber-500":"text-slate-400"} fill={n<=rating?"currentColor":"none"}/></button>)}<span className="ml-2 text-xs text-slate-500">{rating ? `${rating}/5` : "Selecione"}</span></div></fieldset>
         <div><label htmlFor="student-review-comment" className="mb-2 block text-sm font-bold">O seu comentário</label><textarea id="student-review-comment" required maxLength={1500} rows={4} placeholder="Conte a sua experiência com a formação" value={comment} onChange={e=>{setComment(e.target.value);setSaved(false)}} className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm focus:outline-blue-500"/></div>
         <button type="submit" disabled={!rating || !name.trim() || !comment.trim()} className="w-full rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-black text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50">Enviar avaliação</button>
-        {saved && <p role="status" className="text-sm text-emerald-700">Enviado.</p>}
-        
-      </form>
+        {saved && <p role="status" className="text-sm text-emerald-700">Avaliação guardada neste dispositivo.</p>}
+      </form>}
     </div>
   </section>;
 }
