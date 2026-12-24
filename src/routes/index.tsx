@@ -33,7 +33,7 @@ const faq = [
   ["Durante quanto tempo tenho acesso?","Acesso vitalício."],
   ["Recebo um certificado?","O Plano Profissional inclui um certificado digital de conclusão."],
   ["Qual é a diferença entre os planos?","Ambos incluem mais de 80 videoaulas e acesso vitalício. O Plano Profissional inclui também certificado digital de conclusão, materiais de apoio em PDF e 10 bónus."],
-  ["Como funciona a garantia de 15 dias?","A formação inclui um prazo de 15 dias para solicitar o reembolso através da Hotmart, contado segundo as condições da compra. Este prazo não limita os direitos legais do consumidor, incluindo o direito de livre resolução quando aplicável."],
+  ["Como funciona a garantia de 21 dias?","A formação inclui um prazo de 21 dias para solicitar o reembolso através da Hotmart, contado segundo as condições da compra. Este prazo não limita os direitos legais do consumidor, incluindo o direito de livre resolução quando aplicável."],
   ["Como faço a inscrição?","A inscrição é realizada através da plataforma Hotmart. Após a confirmação da compra, recebe as instruções para aceder à formação."],
 ];
 function Cta({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -181,7 +181,7 @@ function Home() {
         <div className="md:col-start-1 md:row-start-2 md:self-start">
             <p className="mx-auto max-w-xl text-base leading-relaxed text-slate-600 md:mx-0 md:text-lg">Aprenda motores, travões, suspensão, injeção eletrónica e diagnóstico automóvel, mesmo sem experiência. Estude ao seu ritmo, no telemóvel ou computador.</p>
             <div className="mt-5"><Cta>QUERO COMEÇAR AGORA</Cta></div>
-            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600 md:justify-start"><span className="flex items-center gap-1"><ShieldCheck size={15} className="text-emerald-600"/> Compra segura pela Hotmart</span><span>15 dias de garantia</span></p>
+            <p className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600 md:justify-start"><span className="flex items-center gap-1"><ShieldCheck size={15} className="text-emerald-600"/> Compra segura pela Hotmart</span><span>21 dias de garantia</span></p>
         </div>
       </div>
     </header>
@@ -216,7 +216,7 @@ function Home() {
 
     {/* Planos e preços */}
     <section id="planos" className="scroll-mt-4 bg-slate-950 px-4 py-11 text-white sm:py-14"><div className="mx-auto max-w-5xl"><div className="[&_h2]:text-white [&_p]:text-slate-300"><Heading title="Escolha Como Quer Começar" desc="Escolha a formação que mais faz sentido para si. Pagamento único."/></div><div className="grid items-start gap-8 md:grid-cols-2">
-      <div className="rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-7"><h3 className="text-xl font-black">PLANO BÁSICO</h3><p className="mt-1 text-sm text-slate-300">Para começar a aprender.</p><p className="mt-5 text-5xl font-black">{offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</p><p className="mt-1 text-xs font-semibold text-slate-300">Pagamento único · Acesso vitalício</p><ul className="my-5 space-y-3">{["Mais de 80 videoaulas","Formação 100% online","Acesso vitalício"].map(t=><li key={t} className="flex gap-3"><Check className="shrink-0 text-amber-400"/>{t}</li>)}</ul><button type="button" onClick={() => setShowUpgrade(true)} className="w-full min-h-12 rounded-xl border border-white/30 bg-white px-4 py-4 font-extrabold text-slate-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">COMEÇAR COM O BÁSICO</button><p className="mt-3 text-center text-xs text-slate-300">Compra segura através da Hotmart · Garantia de 15 dias</p></div>
+      <div className="rounded-2xl border border-white/20 bg-white/5 p-5 sm:p-7"><h3 className="text-xl font-black">PLANO BÁSICO</h3><p className="mt-1 text-sm text-slate-300">Para começar a aprender.</p><p className="mt-5 text-5xl font-black">{offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</p><p className="mt-1 text-xs font-semibold text-slate-300">Pagamento único · Acesso vitalício</p><ul className="my-5 space-y-3">{["Mais de 80 videoaulas","Formação 100% online","Acesso vitalício"].map(t=><li key={t} className="flex gap-3"><Check className="shrink-0 text-amber-400"/>{t}</li>)}</ul><button type="button" onClick={() => setShowUpgrade(true)} className="w-full min-h-12 rounded-xl border border-white/30 bg-white px-4 py-4 font-extrabold text-slate-950 transition hover:bg-amber-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">COMEÇAR COM O BÁSICO</button><p className="mt-3 text-center text-xs text-slate-300">Compra segura através da Hotmart · Garantia de 21 dias</p></div>
       <div className="relative overflow-visible rounded-3xl border-[3px] border-amber-400 bg-white p-5 text-slate-950 shadow-[0_0_55px_rgba(251,191,36,.20)] sm:p-9">
         <div className="absolute -top-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-amber-400 px-5 py-2 text-xs font-black tracking-wide text-slate-950 shadow-sm">⭐ MAIS COMPLETO</div>
         <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.15em] text-amber-700">Formação + Materiais + 10 Bónus</p>
@@ -238,7 +238,7 @@ function Home() {
           <ul className="mt-2 space-y-2">{bonusTopics.map(topic => <li key={topic} className="flex items-start gap-2 text-xs font-semibold leading-snug text-slate-800 sm:text-sm"><Check size={16} className="mt-0.5 shrink-0 text-emerald-600"/>{topic}</li>)}</ul>
         </div>
         <a href={offer.professional.checkoutUrl} className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-4 text-center text-sm font-black text-white shadow-lg shadow-emerald-700/15 transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:text-base">QUERO O PLANO PROFISSIONAL <ArrowRight size={19}/></a>
-        <p className="mt-3 text-center text-xs font-medium text-slate-500">Compra segura através da Hotmart · Garantia de 15 dias</p>
+        <p className="mt-3 text-center text-xs font-medium text-slate-500">Compra segura através da Hotmart · Garantia de 21 dias</p>
       </div>
     </div></div></section>
 
@@ -263,8 +263,8 @@ function Home() {
 
     <section aria-labelledby="garantia-title" className="bg-slate-50 px-4 py-10 sm:py-12">
       <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 text-center sm:flex-row sm:p-7 sm:text-left">
-        <div className="flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-full border-4 border-amber-400 text-slate-950"><ShieldCheck size={26}/><strong className="text-xl">15 DIAS</strong></div>
-        <div><h2 id="garantia-title" className="text-2xl font-black">15 dias de garantia</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">Se a formação não corresponder às suas expectativas, pode solicitar o reembolso através da Hotmart no prazo de 15 dias, de acordo com as condições da compra. Os seus direitos legais enquanto consumidor mantêm-se.</p></div>
+        <img src="/garantia-21-dias.webp" alt="Selo de garantia incondicional de 21 dias" width={366} height={344} loading="lazy" decoding="async" className="h-auto w-36 shrink-0 object-contain sm:w-44"/>
+        <div><h2 id="garantia-title" className="text-2xl font-black">21 dias de garantia</h2><p className="mt-2 text-sm leading-relaxed text-slate-600">Se a formação não corresponder às suas expectativas, pode solicitar o reembolso através da Hotmart no prazo de 21 dias, de acordo com as condições da compra. Os seus direitos legais enquanto consumidor mantêm-se.</p></div>
       </div>
     </section>
     {/* Formador */}
@@ -287,7 +287,7 @@ function Home() {
 
     <section className="bg-white px-4 py-8 text-center sm:py-12">
       <Cta>ESCOLHER O MEU PLANO</Cta>
-      <p className="mt-3 text-xs text-slate-500">Compra segura através da Hotmart · Garantia de 15 dias</p>
+      <p className="mt-3 text-xs text-slate-500">Compra segura através da Hotmart · Garantia de 21 dias</p>
     </section>
     <footer className="bg-slate-950 px-5 py-6 text-center text-xs text-white">Formação em Mecânica Automóvel</footer>
   </main>;
