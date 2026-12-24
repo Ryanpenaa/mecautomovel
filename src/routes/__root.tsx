@@ -12,6 +12,45 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { offer } from "../lib/offer-pt";
+
+// Only the new Meta Pixel receives browser events. TrackUp still records visits
+// and checkout attribution, but its separate Meta Pixel dispatch is disabled.
+const metaPixelId = "1105926305850452";
+const trackedOffers = Object.values(offer).map(({ checkoutUrl, price }) => ({
+  url: checkoutUrl,
+  price,
+}));
+
+const metaPixelScript = `(function(w,d){
+  "use strict";
+  var id=${JSON.stringify(metaPixelId)};
+  if(w.__mecautomovelMetaPixel===id)return;
+  w.__mecautomovelMetaPixel=id;
+  if(!w.fbq){
+    var n=w.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments);};
+    if(!w._fbq)w._fbq=n;
+    n.push=n;n.loaded=true;n.version="2.0";n.queue=[];
+    var t=d.createElement("script");t.async=true;t.src="https://connect.facebook.net/en_US/fbevents.js";
+    d.head.appendChild(t);
+  }
+  w.fbq("init",id);
+  w.fbq("trackSingle",id,"PageView");
+  w.fbq("trackSingle",id,"ViewContent",{content_type:"product"});
+  var offers=${JSON.stringify(trackedOffers)}.map(function(o){return {url:new URL(o.url),price:o.price};});
+  d.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0)return;
+    var a=e.target&&e.target.closest&&e.target.closest("a[href]");
+    if(!a)return;
+    var u;
+    try{u=new URL(a.href);}catch(_){return;}
+    var selected=offers.find(function(o){
+      return u.origin===o.url.origin&&u.pathname===o.url.pathname&&
+        u.searchParams.get("off")===o.url.searchParams.get("off");
+    });
+    if(selected)w.fbq("trackSingle",id,"InitiateCheckout",{value:selected.price,currency:"EUR",num_items:1});
+  },true);
+})(window,document);`;
 
 function NotFoundComponent() {
   return (
@@ -109,7 +148,8 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="pt-PT">
       <head>
         <HeadContent />
-        <script async src="https://painelpessoallow.lovable.app/trackup-site.js?product=a72d2d30-9dcc-451a-8c65-bd32fe3222c7"></script>
+        <script dangerouslySetInnerHTML={{ __html: metaPixelScript }} />
+        <script async src="https://painelpessoallow.lovable.app/trackup-site.js?product=a72d2d30-9dcc-451a-8c65-bd32fe3222c7&pixel_events=off"></script>
       </head>
       <body>
         {children}
