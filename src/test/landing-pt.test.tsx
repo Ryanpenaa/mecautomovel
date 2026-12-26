@@ -10,7 +10,9 @@ afterEach(cleanup);
 describe("Página de formação em Portugal", () => {
   it("permite navegar pelas cinco amostras e ampliar a imagem", () => {
     render(<Page />);
-    expect(screen.getByRole("link", { name: "QUERO COMEÇAR AGORA" })).toHaveAttribute("href", "#planos");
+    const hero = screen.getByRole("link", { name: "QUERO COMEÇAR AGORA" });
+    expect(hero).toHaveAttribute("href", "#planos");
+    expect(hero).not.toHaveAttribute("data-trackup-value");
     expect(screen.getByRole("link", { name: "Abrir imagem: Sistema de travagem" })).toHaveAttribute("href", "/materiais/1.webp");
     fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
     expect(screen.getByRole("img", { name: "Amostra ilustrada: Sistema de arrefecimento" })).toBeVisible();
@@ -22,11 +24,22 @@ describe("Página de formação em Portugal", () => {
 
   it("mantém os três checkouts originais e permite fechar a oferta com Escape", () => {
     render(<Page />);
-    expect(screen.getByRole("link", { name: "QUERO O PLANO PROFISSIONAL" })).toHaveAttribute("href", offer.professional.checkoutUrl);
-    fireEvent.click(screen.getByRole("button", { name: "COMEÇAR COM O BÁSICO" }));
+    const professional = screen.getByRole("link", { name: "QUERO O PLANO PROFISSIONAL" });
+    expect(professional).toHaveAttribute("href", offer.professional.checkoutUrl);
+    expect(professional).toHaveAttribute("data-trackup-value", String(offer.professional.price));
+    expect(professional).toHaveAttribute("data-trackup-currency", "EUR");
+    const basicButton = screen.getByRole("button", { name: "COMEÇAR COM O BÁSICO" });
+    expect(basicButton).not.toHaveAttribute("data-trackup-value");
+    fireEvent.click(basicButton);
     const modal = screen.getByRole("dialog");
-    expect(within(modal).getByRole("link", { name: /SIM, QUERO O PROFISSIONAL/ })).toHaveAttribute("href", offer.professionalUpgrade.checkoutUrl);
-    expect(within(modal).getByRole("link", { name: /Não, continuar com o Básico/ })).toHaveAttribute("href", offer.basic.checkoutUrl);
+    const upgrade = within(modal).getByRole("link", { name: /SIM, QUERO O PROFISSIONAL/ });
+    const basic = within(modal).getByRole("link", { name: /Não, continuar com o Básico/ });
+    expect(upgrade).toHaveAttribute("href", offer.professionalUpgrade.checkoutUrl);
+    expect(upgrade).toHaveAttribute("data-trackup-value", String(offer.professionalUpgrade.price));
+    expect(upgrade).toHaveAttribute("data-trackup-currency", "EUR");
+    expect(basic).toHaveAttribute("href", offer.basic.checkoutUrl);
+    expect(basic).toHaveAttribute("data-trackup-value", String(offer.basic.price));
+    expect(basic).toHaveAttribute("data-trackup-currency", "EUR");
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(document.body.style.overflow).toBe("");

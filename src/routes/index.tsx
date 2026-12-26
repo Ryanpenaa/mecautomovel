@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Star, X, ArrowLeft, ArrowRight, Check, ChevronDown, CircleCheck, Cog, GraduationCap, ShieldCheck, PlayCircle, BookOpen, Infinity as InfinityIcon, Disc3, Fuel, ScanLine, ClipboardCheck, CircuitBoard, BatteryCharging, CircleGauge, Workflow, Waypoints } from "lucide-react";
 import { offer } from "../lib/offer-pt";
+import { handleCheckoutClick } from "../lib/trackup-pt";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -237,7 +238,7 @@ function Home() {
           <p className="mt-3 text-xs font-bold text-slate-700">Temas apresentados nos materiais:</p>
           <ul className="mt-2 space-y-2">{bonusTopics.map(topic => <li key={topic} className="flex items-start gap-2 text-xs font-semibold leading-snug text-slate-800 sm:text-sm"><Check size={16} className="mt-0.5 shrink-0 text-emerald-600"/>{topic}</li>)}</ul>
         </div>
-        <a href={offer.professional.checkoutUrl} className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-4 text-center text-sm font-black text-white shadow-lg shadow-emerald-700/15 transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:text-base">QUERO O PLANO PROFISSIONAL <ArrowRight size={19}/></a>
+        <a href={offer.professional.checkoutUrl} data-trackup-value={offer.professional.price} data-trackup-currency="EUR" onClick={(event) => handleCheckoutClick(event, offer.professional.price)} className="mt-6 flex min-h-14 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-4 text-center text-sm font-black text-white shadow-lg shadow-emerald-700/15 transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:text-base">QUERO O PLANO PROFISSIONAL <ArrowRight size={19}/></a>
         <p className="mt-3 text-center text-xs font-medium text-slate-500">Compra segura através da Hotmart · Garantia de 21 dias</p>
       </div>
     </div></div></section>
@@ -254,8 +255,8 @@ function Home() {
             <strong className="text-4xl font-black text-emerald-700">{offer.professionalUpgrade.price.toLocaleString("pt-PT", { style: "currency", currency: "EUR" })}</strong>
           </div>
           <p className="mt-2 text-sm font-bold text-emerald-700">Poupe {(offer.professional.price - offer.professionalUpgrade.price).toLocaleString("pt-PT",{style:"currency",currency:"EUR"})} no Plano Profissional</p>
-          <a href={offer.professionalUpgrade.checkoutUrl} className="mt-7 flex min-h-12 w-full items-center justify-center rounded-xl bg-amber-400 px-4 py-4 text-center font-black text-slate-950 transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">SIM, QUERO O PROFISSIONAL POR {offer.professionalUpgrade.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
-          <a href={offer.basic.checkoutUrl} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Não, continuar com o Básico por {offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
+          <a href={offer.professionalUpgrade.checkoutUrl} data-trackup-value={offer.professionalUpgrade.price} data-trackup-currency="EUR" onClick={(event) => handleCheckoutClick(event, offer.professionalUpgrade.price)} className="mt-7 flex min-h-12 w-full items-center justify-center rounded-xl bg-amber-400 px-4 py-4 text-center font-black text-slate-950 transition hover:bg-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600">SIM, QUERO O PROFISSIONAL POR {offer.professionalUpgrade.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
+          <a href={offer.basic.checkoutUrl} data-trackup-value={offer.basic.price} data-trackup-currency="EUR" onClick={(event) => handleCheckoutClick(event, offer.basic.price)} className="mt-3 flex min-h-12 w-full items-center justify-center rounded-xl border border-slate-200 px-4 py-3 text-center text-sm font-bold text-slate-600 transition hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">Não, continuar com o Básico por {offer.basic.price.toLocaleString("pt-PT",{style:"currency",currency:"EUR"})}</a>
         </section>
       </div>
     )}
